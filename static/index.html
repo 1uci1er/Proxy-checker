@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proxy Checker — HTTP · SOCKS4 · SOCKS5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header class="site-header">
+    <div class="logo">PROXY<span class="accent">/</span>CHECK</div>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+      <span class="theme-icon">◐</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <h1 class="hero-title">
+        <span class="line">Validate proxies</span>
+        <span class="line accent-line">at the speed of thought.</span>
+      </h1>
+      <p class="hero-sub">
+        Bulk-check HTTP, HTTPS, SOCKS4 and SOCKS5 endpoints.
+        Live latency, anonymity and country detection — streamed as they resolve.
+      </p>
+    </section>
+
+    <!-- Input panel -->
+    <section class="panel input-panel">
+      <div class="panel-header">
+        <label for="proxy-input">Proxy list</label>
+        <button id="sample-btn" class="ghost-btn">Load sample</button>
+      </div>
+
+      <textarea
+        id="proxy-input"
+        rows="8"
+        spellcheck="false"
+        placeholder="1.2.3.4:8080&#10;socks5://5.6.7.8:1080&#10;user:pass@9.10.11.12:3128"
+      ></textarea>
+
+      <div class="controls">
+        <div class="control">
+          <label for="protocol">Protocol</label>
+          <select id="protocol">
+            <option value="http" selected>HTTP / HTTPS</option>
+            <option value="socks4">SOCKS4</option>
+            <option value="socks5">SOCKS5</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="concurrency">Concurrency <span id="concurrency-val">100</span></label>
+          <input id="concurrency" type="range" min="10" max="500" value="100" step="10" />
+        </div>
+
+        <div class="control">
+          <label for="timeout">Timeout <span id="timeout-val">10s</span></label>
+          <input id="timeout" type="range" min="3" max="30" value="10" step="1" />
+        </div>
+
+        <button id="check-btn" class="primary-btn">
+          <span class="btn-label">Check proxies</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div id="error-box" class="error-box" hidden></div>
+    </section>
+
+    <!-- Results -->
+    <section id="results-section" class="results-section" hidden>
+      <div class="results-header">
+        <div class="stats">
+          <span class="stat"><strong id="stat-checked">0</strong> checked</span>
+          <span class="stat"><strong id="stat-working">0</strong> working</span>
+          <span class="stat"><strong id="stat-dead">0</strong> dead</span>
+        </div>
+        <div class="export-group">
+          <button id="export-txt" class="ghost-btn" disabled>Export TXT</button>
+          <button id="export-csv" class="ghost-btn" disabled>Export CSV</button>
+          <button id="copy-working" class="ghost-btn" disabled>Copy working</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+
+      <div id="results-grid" class="results-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Proxy Checker</span>
+    <span>HTTP · SOCKS4 · SOCKS5</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
